@@ -1,28 +1,53 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect } from "react";
+import {
+  BadgeCheck,
+  DraftingCompass,
+  Hammer,
+  ShieldCheck,
+} from "lucide-react";
 
 export default function Home() {
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-  const handleScroll = () => {
-    if (window.scrollY > 80) {
-      setScrolled(true);
-    } else {
-      setScrolled(false);
-    }
-  };
+    const updateActiveFromHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash) {
+        setActive(hash);
+      }
+    };
 
-  window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 80);
 
-  return () => window.removeEventListener("scroll", handleScroll);
-}, []);
+      document
+        .querySelectorAll(".reveal, .reveal-left, .reveal-right")
+        .forEach((el) => {
+          const top = el.getBoundingClientRect().top;
+          if (top < window.innerHeight - 100) {
+            el.classList.add("show");
+          }
+        });
+    };
+
+    updateActiveFromHash();
+    handleScroll();
+
+    window.addEventListener("hashchange", updateActiveFromHash);
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("hashchange", updateActiveFromHash);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   const [formData, setFormData] = useState({
     name: "",
-    company: "",
     address: "",
     email: "",
     phone: "",
@@ -34,10 +59,9 @@ export default function Home() {
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Hello Rothary Steel Tech Engineering, I would like to request a quotation.
+    `Hello Rothary Steel Tech Engineering, I would like to request a free site visit and quotation.
 
 Name: ${formData.name}
-Company: ${formData.company}
 Address: ${formData.address}
 Email: ${formData.email}
 Phone: ${formData.phone}
@@ -101,144 +125,169 @@ Message: ${formData.message}`
     },
   ];
 
-  const projects = [
-    {
-      title: "Steel Structure Work",
-      img: "/image13.jpg",
-    },
-    {
-      title: "Awning & Roof Extension",
-      img: "/image18.jpg",
-    },
-    {
-      title: "Welding & Fabrication",
-      img: "/image11.jpg",
-    },
-  ];
 
   return (
-    <main className="min-h-screen bg-white text-[#06142b]">
+    <main className="min-h-screen bg-white text-[#06142b] scroll-smooth">
       {/* NAVBAR */}
       <header
-  className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-    scrolled
-      ? "bg-[#06142b]/95 backdrop-blur-md shadow-xl border-b border-[#d4af37]/30"
-      : "bg-transparent"
-  }`}
->
-  <div className="max-w-7xl mx-auto px-4 md:px-6 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-4">
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+          scrolled
+            ? "bg-[#06142b]/95 backdrop-blur-md shadow-xl border-b border-[#d4af37]/30"
+            : "bg-transparent"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-3 md:px-5 py-2 flex flex-row items-center justify-between gap-3">
+          <div className="flex items-center justify-start gap-2 lg:gap-3 min-w-fit">
+            <img
+              src="/logo.png"
+              alt="Rothary Steel Tech Engineering Logo"
+              className="h-12 sm:h-14 lg:h-16 w-auto object-contain"
+            />
 
-    <div className="flex items-center justify-center lg:justify-start gap-3">
-      <img
-        src="/logo.png"
-        alt="Rothary Steel Tech Engineering Logo"
-        className="h-14 sm:h-16 lg:h-20 w-auto object-contain"
-      />
+            <div className="text-left">
+              <h1 className="text-[#f8e08b] text-sm sm:text-lg lg:text-xl font-black tracking-wide leading-tight">
+                <span className="block whitespace-nowrap">
+                  ROTHARY STEEL TECH
+                </span>
+                <span className="block">ENGINEERING</span>
+              </h1>
 
-      <div className="text-center lg:text-left">
-        <h1 className="text-[#f8e08b] text-base sm:text-lg lg:text-2xl font-black tracking-wide leading-tight">
-          ROTHARY STEEL TECH
-          <br />
-          ENGINEERING
-        </h1>
+              <p className="text-white/90 text-[10px] sm:text-xs italic tracking-wide mt-1 whitespace-nowrap">
+                Precision in Every Structure
+              </p>
+            </div>
+          </div>
 
-        <p className="text-white/90 text-xs sm:text-sm italic tracking-wide mt-1">
-          Precision in Every Structure
-        </p>
-      </div>
-    </div>
+          <nav className="hidden md:flex items-center justify-center gap-2 lg:gap-4 whitespace-nowrap">
+            {[
+              ["home", "HOME"],
+              ["about", "ABOUT"],
+              ["services", "SERVICES"],
+              ["testimonials", "TESTIMONIALS"],
+              ["gallery", "GALLERY"],
+            ].map(([id, label]) => (
+              <a
+                key={id}
+                href={id === "gallery" ? "/gallery" : `#${id}`}
+                onClick={() => setActive(id)}
+                className={`px-2 lg:px-3 py-2 rounded-full text-xs lg:text-sm font-bold tracking-wide transition-all duration-300 ${
+                  active === id
+                    ? "bg-[#d4af37] text-black"
+                    : "text-[#f5d76e] hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
 
-    <nav className="flex flex-wrap justify-center items-center gap-4 sm:gap-5 lg:gap-6 px-2">
-      {[
-        ["home", "HOME"],
-        ["about", "ABOUT"],
-        ["services", "SERVICES"],
-        ["projects", "PROJECTS"],
-        ["contact", "CONTACT"],
-      ].map(([id, label]) => (
-        <a
-          key={id}
-          href={`#${id}`}
-          onClick={() => setActive(id)}
-          className={`px-4 py-2 rounded-full text-xs lg:text-sm font-bold tracking-wide transition-all duration-300 ${
-            active === id
-              ? "bg-[#d4af37] text-black"
-              : "text-[#f5d76e] hover:bg-white/10 hover:text-white"
-          }`}
-        >
-          {label}
-        </a>
-      ))}
-    </nav>
+          <a
+            href="#contact"
+            onClick={() => setActive("contact")}
+            className="hidden md:block text-center bg-[#d4af37] hover:bg-[#f3d36b] text-black px-5 py-3 text-sm font-black rounded-full transition shadow-lg"
+          >
+            GET QUOTE
+          </a>
+        </div>
 
-    <a
-      href="#contact"
-      className="w-full lg:w-auto text-center bg-[#d4af37] hover:bg-[#f3d36b] text-black px-6 py-3 font-black rounded-full transition shadow-lg"
-    >
-      GET QUOTE
-    </a>
-  </div>
-</header>
+        {/* MOBILE MENU */}
+        <div className="md:hidden px-3 pb-3">
+          <nav className="flex justify-center items-center gap-2 whitespace-nowrap">
+            {[
+              ["home", "HOME"],
+              ["about", "ABOUT"],
+              ["services", "SERVICES"],
+              ["testimonials", "TESTIMONIALS"],
+              ["gallery", "GALLERY"],
+            ].map(([id, label]) => (
+              <a
+                key={id}
+                href={id === "gallery" ? "/gallery" : `#${id}`}
+                onClick={() => setActive(id)}
+                className={`px-2 py-1.5 rounded-full text-[9px] font-bold tracking-wide transition-all duration-300 ${
+                  active === id
+                    ? "bg-[#d4af37] text-black"
+                    : "text-[#f5d76e] hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
 
       {/* HERO */}
       <section
         id="home"
-        className="relative min-h-screen pt-72 sm:pt-64 lg:pt-28 flex items-center bg-cover bg-center"
-        style={{ backgroundImage: "url('/image1.jpg')" }}
+        className="relative min-h-screen pt-48 sm:pt-52 lg:pt-28 flex items-center overflow-hidden"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-[#06142b]/95 via-[#06142b]/85 to-black/70"></div>
+        <div
+          className="absolute inset-0 bg-cover bg-center scale-105 animate-[slowZoom_18s_ease-in-out_infinite_alternate]"
+          style={{ backgroundImage: "url('/image1.jpg')" }}
+        ></div>
+
+        <div className="absolute inset-0 bg-gradient-to-r from-[#06142b]/95 via-[#06142b]/80 to-black/75"></div>
+        <div className="absolute inset-0 bg-black/15"></div>
 
         <div className="relative max-w-7xl mx-auto px-5 md:px-6 py-16 w-full grid lg:grid-cols-2 gap-10 items-center">
-          <div>
-            <p className="text-[#d4af37] font-black tracking-[0.3em] mb-4 text-sm">
+          <div className="animate-fadeInUp">
+            <p className="text-[#d4af37] font-black tracking-[0.25em] mb-4 text-xs sm:text-sm">
               PREMIUM STEEL FABRICATION
             </p>
 
-            <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black text-white leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black text-white leading-tight drop-shadow-lg">
               BUILT STRONG,
               <br />
               BUILT RIGHT.
-            </h2>
+            </h1>
 
-            <p className="mt-6 text-lg md:text-xl text-gray-200 leading-relaxed max-w-2xl">
+            <p className="mt-6 text-base sm:text-lg md:text-xl text-gray-200 leading-relaxed max-w-2xl">
               Rothary Steel Tech Engineering provides quality steel fabrication,
               welding, structural works, awnings, gates, safety grills and metal
               engineering solutions with reliability and professionalism.
             </p>
 
-            <p className="mt-4 text-[#f5d76e] font-semibold">
-              Providing steel fabrication and engineering services across Malaysia
+            <p className="mt-4 text-[#f5d76e] font-semibold text-sm sm:text-base leading-relaxed">
+              ✓ Free Site Visit &nbsp;&nbsp;&nbsp;&nbsp;
+              ✓ Free Quotation &nbsp;&nbsp;&nbsp;&nbsp;
+              ✓ Custom Design Available
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <a
                 href="#services"
-                className="text-center px-8 py-4 border-2 border-[#d4af37] text-[#f5d76e] font-black rounded-full hover:bg-[#d4af37]/20 transition"
+                className="text-center px-8 py-4 border-2 border-[#d4af37] text-[#f5d76e] font-black rounded-full hover:bg-[#d4af37]/20 transition duration-300"
               >
                 OUR SERVICES
               </a>
 
               <a
                 href="#contact"
-                className="text-center px-8 py-4 bg-[#d4af37] text-black font-black rounded-full hover:bg-[#f3d36b] transition"
+                className="text-center px-8 py-4 bg-[#d4af37] text-black font-black rounded-full hover:bg-[#f3d36b] transition duration-300 shadow-lg"
               >
-                CONTACT US
+                FREE QUOTATION
               </a>
             </div>
+
+            <p className="mt-4 text-white font-semibold text-sm sm:text-base leading-relaxed">
+              Custom-made gates, railings, awnings and steel works based on your
+              preferred design. Free site visit and quotation available.
+            </p>
           </div>
 
-          <div className="hidden lg:block">
+          <div className="hidden lg:block animate-fadeInRight">
             <img
               src="/image3.jpg"
               alt="Steel welding work"
-              className="w-full h-[480px] object-cover object-center rounded-3xl border-4 border-[#d4af37]/40 shadow-2xl"
+              className="w-full h-[480px] object-cover object-center rounded-3xl border-4 border-[#d4af37]/40 shadow-2xl hover:scale-105 transition duration-700"
             />
           </div>
         </div>
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="py-16 md:py-24 px-5 md:px-6 bg-white">
+      <section id="about" className="reveal py-16 md:py-24 px-5 md:px-6 bg-white">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
           <img
             src="/image7.jpg"
@@ -263,12 +312,18 @@ Message: ${formData.message}`
               structural steel and machinery repair, our goal is to deliver work
               that is durable, neat and trusted by customers.
             </p>
+
+            <p className="mt-5 text-lg font-bold text-[#08245c]">
+              Customers can request a free site visit and quotation, and
+              customize the design based on their preferred style, size, material
+              and budget.
+            </p>
           </div>
         </div>
       </section>
 
       {/* VISION & MISSION */}
-      <section className="py-16 md:py-24 px-5 md:px-6 bg-[#06142b]">
+      <section className="reveal py-16 md:py-24 px-5 md:px-6 bg-[#06142b]">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-black text-center text-white mb-12">
             VISION & MISSION
@@ -301,26 +356,29 @@ Message: ${formData.message}`
       </section>
 
       {/* SERVICES */}
-      <section id="services" className="py-16 md:py-24 px-5 md:px-6 bg-gray-50">
+      <section id="services" className="reveal py-16 md:py-24 px-5 md:px-6 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-black text-center text-[#06142b] mb-4">
             OUR SERVICES
           </h2>
           <p className="text-center text-gray-600 text-lg max-w-3xl mx-auto mb-12">
             Complete steel fabrication, welding and metal work solutions for
-            homes, businesses and industrial projects.
+            homes, businesses and industrial projects. Free site visit,
+            quotation and custom design options are available.
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, index) => (
               <div
                 key={index}
-                className="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-500 border border-gray-200"
+                className="reveal group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-500 border border-gray-200"
               >
                 <div className="h-72 w-full bg-gray-100 overflow-hidden">
-                  <img
+                  <Image
                     src={service.img}
                     alt={service.title}
+                    width={600}
+                    height={400}
                     className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
                   />
                 </div>
@@ -340,59 +398,112 @@ Message: ${formData.message}`
         </div>
       </section>
 
-      {/* PROJECTS */}
-      <section id="projects" className="py-16 md:py-24 px-5 md:px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-black text-center text-[#06142b] mb-4">
-            FEATURED WORKS
-          </h2>
-          <p className="text-center text-gray-600 text-lg mb-12">
-            A sample of our steel, welding and fabrication work.
-          </p>
+      {/* CUSTOMER TESTIMONIALS */}
+<section
+  id="testimonials"
+  className="reveal py-16 md:py-24 px-5 md:px-6 bg-white"
+>
+  <div className="max-w-7xl mx-auto">
+    <h2 className="text-4xl md:text-5xl font-black text-center text-[#06142b] mb-4">
+      CUSTOMER TESTIMONIALS
+    </h2>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <div
-                key={index}
-                className="group relative rounded-3xl overflow-hidden shadow-xl h-80 bg-gray-100"
-              >
-                <img
-                  src={project.img}
-                  alt={project.title}
-                  className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
-                <div className="absolute inset-x-0 bottom-0 p-6">
-                  <h4 className="text-xl font-black text-white">
-                    {project.title}
-                  </h4>
-                </div>
-              </div>
-            ))}
-          </div>
+    <p className="text-center text-gray-600 text-lg mb-12">
+      What our customers say about our workmanship and service.
+    </p>
+
+    <div className="grid md:grid-cols-3 gap-8">
+
+      <div className="bg-gray-50 p-8 rounded-3xl shadow-lg">
+        <div className="text-[#d4af37] text-2xl mb-4">
+          ★★★★★
         </div>
-      </section>
+
+        <p className="text-gray-700 italic">
+          "Very satisfied with the workmanship. The gate is strong,
+          neat and completed on schedule."
+        </p>
+
+        <p className="mt-5 font-black text-[#06142b]">
+          - Residential Customer
+        </p>
+      </div>
+
+      <div className="bg-gray-50 p-8 rounded-3xl shadow-lg">
+        <div className="text-[#d4af37] text-2xl mb-4">
+          ★★★★★
+        </div>
+
+        <p className="text-gray-700 italic">
+          "Professional service and reasonable pricing.
+          Highly recommended."
+        </p>
+
+        <p className="mt-5 font-black text-[#06142b]">
+          - Commercial Customer
+        </p>
+      </div>
+
+      <div className="bg-gray-50 p-8 rounded-3xl shadow-lg">
+        <div className="text-[#d4af37] text-2xl mb-4">
+          ★★★★★
+        </div>
+
+        <p className="text-gray-700 italic">
+          "Excellent welding and fabrication work.
+          Quality exceeded expectations."
+        </p>
+
+        <p className="mt-5 font-black text-[#06142b]">
+          - Industrial Customer
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
 
       {/* WHY CHOOSE US */}
-      <section className="py-16 md:py-24 px-5 md:px-6 bg-[#06142b] text-white">
+      <section className="reveal py-16 md:py-24 px-5 md:px-6 bg-[#06142b] text-white">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-black text-center mb-12">
             WHY CHOOSE US
           </h2>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-4 gap-8">
             {[
-              ["🏅", "Quality Workmanship", "We focus on neat, strong and long-lasting fabrication work."],
-              ["⚙️", "Reliable Service", "We provide clear communication, site support and dependable project delivery."],
-              ["🛡️", "Strong & Safe", "We aim to deliver durable steel solutions with safety and professionalism."],
-            ].map(([icon, title, desc], index) => (
+              {
+                icon: <BadgeCheck size={48} className="text-[#d4af37]" />,
+                title: "Quality Workmanship",
+                desc: "We focus on neat, strong and long-lasting fabrication work.",
+              },
+              {
+                icon: <DraftingCompass size={48} className="text-[#d4af37]" />,
+                title: "Custom Design",
+                desc: "Customers can customize the design based on style, size, material and budget.",
+              },
+              {
+                icon: <Hammer size={48} className="text-[#d4af37]" />,
+                title: "Free Site Visit & Quotation",
+                desc: "We provide free site visits, consultation and quotations before starting any project.",
+              },
+              {
+                icon: <ShieldCheck size={48} className="text-[#d4af37]" />,
+                title: "Strong & Safe",
+                desc: "We aim to deliver durable steel solutions with safety and professionalism.",
+              },
+            ].map((item, index) => (
               <div
                 key={index}
                 className="bg-white/10 p-8 rounded-3xl border border-white/10 hover:bg-white/15 transition"
               >
-                <div className="text-5xl mb-5">{icon}</div>
-                <h3 className="text-2xl font-black text-[#f5d76e]">{title}</h3>
-                <p className="text-gray-300 mt-4">{desc}</p>
+                <div className="mb-5">{item.icon}</div>
+
+                <h3 className="text-2xl font-black text-[#f5d76e]">
+                  {item.title}
+                </h3>
+
+                <p className="text-gray-300 mt-4">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -400,33 +511,36 @@ Message: ${formData.message}`
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="py-16 md:py-24 px-5 md:px-6 bg-gray-50">
+      <section id="contact" className="reveal py-16 md:py-24 px-5 md:px-6 bg-gray-50">
         <div className="max-w-5xl mx-auto">
           <div className="text-center">
             <h2 className="text-4xl md:text-5xl font-black text-[#08245c]">
-              GET A QUOTATION
+              GET A FREE QUOTATION
             </h2>
 
             <div className="w-28 h-1 bg-[#d4af37] mx-auto mt-5 mb-8"></div>
 
             <p className="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
-              Contact us for steel fabrication, welding, awning, structural
-              steel, safety grill, stainless steel and custom metal work services
-              across Malaysia.
+              Contact us for a free site visit and quotation. We provide custom
+              design solutions for gates, awnings, railings, structural steel
+              works, safety grills, stainless steel and other metal fabrication
+              projects across Malaysia.
             </p>
           </div>
 
           {/* PROJECT PREVIEW IMAGES */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
-            {["/image12.jpg", "/image15.jpg", "/image16.jpg", "/image20.jpg"].map(
+            {["/image18.jpg", "/image13.jpg", "/image16.jpg", "/image20.jpg"].map(
               (img, index) => (
                 <div
                   key={index}
                   className="h-40 w-full bg-gray-100 rounded-2xl overflow-hidden shadow-lg"
                 >
-                  <img
+                  <Image
                     src={img}
                     alt="Project"
+                    width={600}
+                    height={400}
                     className="h-full w-full object-cover object-center hover:scale-110 transition duration-700"
                   />
                 </div>
@@ -497,110 +611,254 @@ Message: ${formData.message}`
             </div>
 
             {/* GOOGLE MAP */}
-<div className="mt-10 rounded-3xl overflow-hidden shadow-xl border border-white/10">
-  <iframe
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.339582749128!2d100.96669177497499!3d3.950229596023524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cb415a2cfccc9d%3A0x2592c7950c1acf53!2sRothary%20Steel%20Tech%20Engineering!5e0!3m2!1sen!2smy!4v1779567714298!5m2!1sen!2smy"
-    width="100%"
-    height="350"
-    style={{ border: 0 }}
-    allowFullScreen=""
-    loading="lazy"
-    referrerPolicy="no-referrer-when-downgrade"
-    className="w-full"
-  ></iframe>
-</div>
+            <div className="mt-10 rounded-3xl overflow-hidden shadow-xl border border-white/10">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.339582749128!2d100.96669177497499!3d3.950229596023524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cb415a2cfccc9d%3A0x2592c7950c1acf53!2sRothary%20Steel%20Tech%20Engineering!5e0!3m2!1sen!2smy!4v1779567714298!5m2!1sen!2smy"
+                width="100%"
+                height="350"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full"
+              ></iframe>
+            </div>
 
-{/* COMPANY INFO */}
-<div className="mt-10 pt-8 border-t border-white/10 text-center text-gray-300 space-y-3">
-  <p>
-    📍 Lot 4337, Batu 6, Jalan Maharajalela, Kampung Sri Jaya,
-    36000 Teluk Intan, Perak.
-  </p>
+            {/* COMPANY INFO */}
+            <div className="mt-10 pt-8 border-t border-white/10 text-center text-gray-300 space-y-3">
+              <p>
+                📍 Lot 4337, Batu 6, Jalan Maharajalela, Kampung Sri Jaya,
+                36000 Teluk Intan, Perak.
+              </p>
 
-  <p>📞 +60 11 3602 3592</p>
+              <p>📞 +60 11 3602 3592 / +60 11 1779 2398 </p>
 
-  <p>✉️ rotharysteeltechengineering@gmail.com</p>
+              <p>✉️ rotharysteeltechengineering@gmail.com</p>
 
-  <p>Service Area: Available across Malaysia.</p>
-</div>
+              <p>Service Area: Available across Malaysia.</p>
+              <p>Free site visit, free quotation and custom design available.</p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#06142b] text-white text-center py-8 px-5 border-t-4 border-[#d4af37]">
-        <img
-          src="/logo.png"
-          alt="Rothary Steel Tech Engineering Logo"
-          className="h-20 w-auto mx-auto mb-4 object-contain"
-        />
-
-        <h3 className="font-black text-lg">ROTHARY STEEL TECH ENGINEERING</h3>
-        <p className="italic text-[#f5d76e] mt-1">
-          Precision in Every Structure
-        </p>
-        <p className="text-sm mt-2">
-          Steel Fabrication, Welding & Structural Works Across Malaysia
-        </p>
-
-        <div className="flex justify-center gap-5 mt-4">
-          <a
-            href="https://www.facebook.com/share/1BHgkLpX6h/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+      <footer className="bg-[#06142b] text-white px-5 border-t-4 border-[#d4af37]">
+        <div className="max-w-7xl mx-auto py-10 grid md:grid-cols-[1.6fr_1fr_1fr_1.2fr] gap-14 text-center md:text-left">
+          {/* COMPANY */}
+          <div>
             <img
-              src="/facebook.png"
-              alt="Facebook"
-              className="w-8 h-8 hover:scale-110 transition object-contain"
+              src="/logo.png"
+              alt="Rothary Steel Tech Engineering Logo"
+              className="h-20 w-auto mx-auto md:mx-0 md:-ml-4 mb-4 object-contain"
             />
+
+            <div className="mt-2 md:-ml-4">
+              <h3 className="font-black text-lg">
+                ROTHARY STEEL TECH ENGINEERING
+              </h3>
+
+              <p className="text-xs text-gray-400 font-medium">
+                (KT0609406-H)
+              </p>
+            </div>
+
+            <p className="italic text-[#f5d76e] mt-1 md:-ml-4">
+              Precision in Every Structure
+            </p>
+
+            <p className="text-sm text-gray-300 mt-3 md:-ml-4">
+              Steel Fabrication, Welding & Structural Works
+            </p>
+
+            <p className="text-sm text-gray-300 mt-2 md:-ml-4">
+              Main Gates • Safety Grills • Awning • Stair Railings • Stainless
+              Steel Works
+            </p>
+          </div>
+
+          {/* QUICK LINKS */}
+          <div className="md:ml-16">
+            <h4 className="text-[#f5d76e] font-black">QUICK LINKS</h4>
+
+            <div className="w-12 h-1 bg-[#d4af37] mb-4 mt-2 mx-auto md:mx-0"></div>
+
+            <div className="space-y-2 text-sm">
+              <a href="#home" className="block hover:text-[#f5d76e] transition">
+                Home
+              </a>
+              <a href="#about" className="block hover:text-[#f5d76e] transition">
+                About Us
+              </a>
+              <a
+                href="#services"
+                className="block hover:text-[#f5d76e] transition"
+              >
+                Services
+              </a>
+              <a
+                href="#testimonials"
+                className="block hover:text-[#f5d76e] transition"
+              >
+                Testimonials
+              </a>
+              <a
+                href="/gallery"
+                className="block hover:text-[#f5d76e] transition"
+              >
+                Gallery
+              </a>
+              <a
+                href="#contact"
+                className="block hover:text-[#f5d76e] transition"
+              >
+                Get Quote
+              </a>
+            </div>
+          </div>
+
+          {/* BUSINESS INFO */}
+          <div>
+            <h4 className="text-[#f5d76e] font-black">BUSINESS INFO</h4>
+
+            <div className="w-12 h-1 bg-[#d4af37] mb-4 mt-2 mx-auto md:mx-0"></div>
+
+            <div className="space-y-3 text-sm text-gray-300">
+              <p>
+                <span className="font-bold text-white">Business Hours:</span>
+                <br />
+                Monday - Saturday
+                <br />
+                8:30 AM - 6:00 PM
+              </p>
+
+              <p>
+                <span className="font-bold text-white">WhatsApp Enquiries:</span>
+                <br />
+                Anytime
+              </p>
+
+              <p>
+                <span className="font-bold text-white">Service Coverage:</span>
+                <br />
+                Teluk Intan, Perak & Across Malaysia
+              </p>
+
+              <p>
+                <span className="font-bold text-white">Services:</span>
+                <br />
+                Free Site Visit • Free Quotation • Custom Design Available
+              </p>
+            </div>
+          </div>
+
+          {/* CONTACT SHORTCUTS */}
+          <div>
+            <h4 className="text-[#f5d76e] font-black">CONTACT US</h4>
+
+            <div className="w-12 h-1 bg-[#d4af37] mb-4 mt-2 mx-auto md:mx-0"></div>
+
+            <div className="space-y-3 text-sm text-gray-300">
+              <p>
+                📍 Lot 4337, Batu 6, Jalan Maharajalela, Kampung Sri Jaya,
+                36000 Teluk Intan, Perak.
+              </p>
+
+              <div className="block">
+          📞 <a
+            href="tel:+601136023592"
+            className="hover:text-[#f5d76e] transition"
+          >
+            +60 11 3602 3592
           </a>
-
+          {" / "}
           <a
-            href="https://www.instagram.com/rotharysteeltechengineering"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="tel:+601117792398"
+            className="hover:text-[#f5d76e] transition"
           >
-            <img
-              src="/instagram.png"
-              alt="Instagram"
-              className="w-8 h-8 hover:scale-110 transition object-contain"
-            />
-          </a>
-
-          <a
-            href="https://www.tiktok.com/@rotharysteeltechengineer"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="/tiktok.png"
-              alt="TikTok"
-              className="w-9 h-9 hover:scale-110 transition object-contain"
-            />
+            +60 11 1779 2398
           </a>
         </div>
 
-        <p className="text-sm mt-4">
+              <a
+                href="mailto:rotharysteeltechengineering@gmail.com"
+                className="block hover:text-[#f5d76e] transition break-words"
+              >
+                ✉️ rotharysteeltechengineering@gmail.com
+              </a>
+
+              <a
+                href={`https://wa.me/601136023592?text=${encodeURIComponent(
+                  "Hi Rothary Steel Tech Engineering, I would like to request a free site visit and quotation."
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block bg-[#d4af37] hover:bg-[#f3d36b] text-black font-black px-5 py-3 rounded-full transition mt-2"
+              >
+                WhatsApp Now
+              </a>
+            </div>
+
+            <div className="flex justify-center md:justify-start gap-5 mt-5">
+              <a
+                href="https://www.facebook.com/share/1BHgkLpX6h/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="/facebook.png"
+                  alt="Facebook"
+                  className="w-8 h-8 hover:scale-110 transition object-contain"
+                />
+              </a>
+
+              <a
+                href="https://www.instagram.com/rotharysteeltechengineering"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="/instagram.png"
+                  alt="Instagram"
+                  className="w-8 h-8 hover:scale-110 transition object-contain"
+                />
+              </a>
+
+              <a
+                href="https://www.tiktok.com/@rotharysteeltechengineer"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="/tiktok.png"
+                  alt="TikTok"
+                  className="w-9 h-9 hover:scale-110 transition object-contain"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 py-4 text-center text-sm text-gray-400">
           © 2026 Rothary Steel Tech Engineering. All Rights Reserved.
-        </p>
+        </div>
       </footer>
 
       {/* FLOATING WHATSAPP BUTTON */}
-<a
-  href={`https://wa.me/601136023592?text=${encodeURIComponent(
-    "Hi Rothary Steel Tech Engineering, I would like to request a quotation."
-  )}`}
-  target="_blank"
-  rel="noopener noreferrer"
-  className="fixed bottom-5 right-5 z-50 hover:scale-110 transition-transform duration-300"
->
-  <img
-    src="/whatsappicon.png"
-    alt="WhatsApp"
-    className="w-20 h-20 object-contain"
-  />
-</a>
+      <a
+        href={`https://wa.me/601136023592?text=${encodeURIComponent(
+          "Hi Rothary Steel Tech Engineering, I would like to request a free site visit and quotation."
+        )}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-5 right-5 z-50 hover:scale-110 transition-transform duration-300"
+      >
+        <img
+          src="/whatsappicon.png"
+          alt="WhatsApp"
+          className="w-20 h-20 object-contain"
+        />
+      </a>
     </main>
   );
 }
