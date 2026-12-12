@@ -127,12 +127,12 @@ Message: ${formData.message}`
 
 
   return (
-    <main className="min-h-screen bg-white text-[#06142b] scroll-smooth">
+    <main className="min-h-screen bg-white text-[#064E3B] scroll-smooth">
       {/* NAVBAR */}
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-[#06142b]/95 backdrop-blur-md shadow-xl border-b border-[#d4af37]/30"
+            ? "bg-[#064E3B]/95 backdrop-blur-md shadow-xl border-b border-[#d4af37]/30"
             : "bg-transparent"
         }`}
       >
@@ -227,7 +227,7 @@ Message: ${formData.message}`
           style={{ backgroundImage: "url('/image1.jpg')" }}
         ></div>
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#06142b]/95 via-[#06142b]/80 to-black/75"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#064E3B]/95 via-[#064E3B]/80 to-black/75"></div>
         <div className="absolute inset-0 bg-black/15"></div>
 
         <div className="relative max-w-7xl mx-auto px-5 md:px-6 py-16 w-full grid lg:grid-cols-2 gap-10 items-center">
@@ -296,12 +296,12 @@ Message: ${formData.message}`
           />
 
           <div>
-            <h2 className="text-4xl md:text-5xl font-black text-[#08245c]">
+            <h2 className="text-4xl md:text-5xl font-black text-[#087F5B]">
               ABOUT US
             </h2>
             <div className="w-28 h-1 bg-[#d4af37] mt-4 mb-8"></div>
 
-            <p className="text-xl md:text-2xl font-bold leading-snug text-[#08245c]">
+            <p className="text-xl md:text-2xl font-bold leading-snug text-[#087F5B]">
               Reliable steel, stainless steel, welding and metal work solutions
               for residential, commercial and industrial projects.
             </p>
@@ -313,7 +313,7 @@ Message: ${formData.message}`
               that is durable, neat and trusted by customers.
             </p>
 
-            <p className="mt-5 text-lg font-bold text-[#08245c]">
+            <p className="mt-5 text-lg font-bold text-[#087F5B]">
               Customers can request a free site visit and quotation, and
               customize the design based on their preferred style, size, material
               and budget.
@@ -323,7 +323,7 @@ Message: ${formData.message}`
       </section>
 
       {/* VISION & MISSION */}
-      <section className="reveal py-16 md:py-24 px-5 md:px-6 bg-[#06142b]">
+      <section className="reveal py-16 md:py-24 px-5 md:px-6 bg-[#064E3B]">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-black text-center text-white mb-12">
             VISION & MISSION
@@ -331,7 +331,7 @@ Message: ${formData.message}`
 
           <div className="grid md:grid-cols-2 gap-8">
             <div className="bg-white rounded-3xl p-8 md:p-10 shadow-xl border-t-8 border-[#d4af37]">
-              <h3 className="text-3xl font-black text-[#08245c] mb-5">
+              <h3 className="text-3xl font-black text-[#087F5B] mb-5">
                 OUR VISION
               </h3>
               <p className="text-lg md:text-xl text-gray-700 leading-relaxed">
@@ -342,7 +342,7 @@ Message: ${formData.message}`
             </div>
 
             <div className="bg-white rounded-3xl p-8 md:p-10 shadow-xl border-t-8 border-[#d4af37]">
-              <h3 className="text-3xl font-black text-[#08245c] mb-5">
+              <h3 className="text-3xl font-black text-[#087F5B] mb-5">
                 OUR MISSION
               </h3>
               <p className="text-lg md:text-xl text-gray-700 leading-relaxed">
@@ -358,7 +358,7 @@ Message: ${formData.message}`
       {/* SERVICES */}
       <section id="services" className="reveal py-16 md:py-24 px-5 md:px-6 bg-gray-50">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-black text-center text-[#06142b] mb-4">
+          <h2 className="text-4xl md:text-5xl font-black text-center text-[#064E3B] mb-4">
             OUR SERVICES
           </h2>
           <p className="text-center text-gray-600 text-lg max-w-3xl mx-auto mb-12">
@@ -385,7 +385,7 @@ Message: ${formData.message}`
 
                 <div className="p-6">
                   <div className="text-4xl mb-4">{service.icon}</div>
-                  <h3 className="text-xl md:text-2xl font-black text-[#06142b]">
+                  <h3 className="text-xl md:text-2xl font-black text-[#064E3B]">
                     {service.title}
                   </h3>
                   <p className="mt-3 text-gray-600 leading-relaxed">
@@ -404,7 +404,7 @@ Message: ${formData.message}`
   className="reveal py-16 md:py-24 px-5 md:px-6 bg-white"
 >
   <div className="max-w-7xl mx-auto">
-    <h2 className="text-4xl md:text-5xl font-black text-center text-[#06142b] mb-4">
+    <h2 className="text-4xl md:text-5xl font-black text-center text-[#064E3B] mb-4">
       CUSTOMER TESTIMONIALS
     </h2>
 
@@ -424,7 +424,7 @@ Message: ${formData.message}`
           neat and completed on schedule."
         </p>
 
-        <p className="mt-5 font-black text-[#06142b]">
+        <p className="mt-5 font-black text-[#064E3B]">
           - Residential Customer
         </p>
       </div>
@@ -439,7 +439,7 @@ Message: ${formData.message}`
           Highly recommended."
         </p>
 
-        <p className="mt-5 font-black text-[#06142b]">
+        <p className="mt-5 font-black text-[#064E3B]">
           - Commercial Customer
         </p>
       </div>
@@ -454,7 +454,7 @@ Message: ${formData.message}`
           Quality exceeded expectations."
         </p>
 
-        <p className="mt-5 font-black text-[#06142b]">
+        <p className="mt-5 font-black text-[#064E3B]">
           - Industrial Customer
         </p>
       </div>
@@ -464,7 +464,7 @@ Message: ${formData.message}`
 </section>
 
       {/* WHY CHOOSE US */}
-      <section className="reveal py-16 md:py-24 px-5 md:px-6 bg-[#06142b] text-white">
+      <section className="reveal py-16 md:py-24 px-5 md:px-6 bg-[#064E3B] text-white">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-black text-center mb-12">
             WHY CHOOSE US
@@ -514,7 +514,7 @@ Message: ${formData.message}`
       <section id="contact" className="reveal py-16 md:py-24 px-5 md:px-6 bg-gray-50">
         <div className="max-w-5xl mx-auto">
           <div className="text-center">
-            <h2 className="text-4xl md:text-5xl font-black text-[#08245c]">
+            <h2 className="text-4xl md:text-5xl font-black text-[#087F5B]">
               GET A FREE QUOTATION
             </h2>
 
@@ -549,7 +549,7 @@ Message: ${formData.message}`
           </div>
 
           {/* CONTACT CARD */}
-          <div className="mt-12 bg-[#06142b] rounded-3xl p-6 md:p-10 shadow-2xl">
+          <div className="mt-12 bg-[#064E3B] rounded-3xl p-6 md:p-10 shadow-2xl">
             <h3 className="text-3xl font-black text-white text-center mb-3">
               SEND INQUIRY
             </h3>
@@ -643,7 +643,7 @@ Message: ${formData.message}`
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#06142b] text-white px-5 border-t-4 border-[#d4af37]">
+      <footer className="bg-[#064E3B] text-white px-5 border-t-4 border-[#d4af37]">
         <div className="max-w-7xl mx-auto py-10 grid md:grid-cols-[1.6fr_1fr_1fr_1.2fr] gap-14 text-center md:text-left">
           {/* COMPANY */}
           <div>

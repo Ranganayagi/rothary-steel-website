@@ -89,12 +89,12 @@ const filteredPhotos =
     : photos.filter((photo) => photo.category === activeCategory);
 
   return (
-    <main className="min-h-screen bg-gray-50 text-[#06142b]">
+    <main className="min-h-screen bg-gray-50 text-[#064E3B]">
       {/* NAVBAR */}
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-[#06142b]/95 backdrop-blur-md shadow-xl border-b border-[#d4af37]/30"
+            ? "bg-[#064E3B]/95 backdrop-blur-md shadow-xl border-b border-[#d4af37]/30"
             : "bg-transparent"
         }`}
       >
@@ -230,7 +230,7 @@ const filteredPhotos =
         className={`px-5 py-2 rounded-full font-bold text-sm transition ${
           activeCategory === category
             ? "bg-[#d4af37] text-black"
-            : "bg-[#06142b] text-[#f5d76e] hover:bg-[#d4af37] hover:text-black"
+            : "bg-[#064E3B] text-[#f5d76e] hover:bg-[#d4af37] hover:text-black"
         }`}
       >
         {category}
@@ -264,7 +264,7 @@ const filteredPhotos =
 </section>
 
       {/* FOOTER */}
-    <footer className="bg-[#06142b] text-white px-5 border-t-4 border-[#d4af37]">
+    <footer className="bg-[#064E3B] text-white px-5 border-t-4 border-[#d4af37]">
     <div className="max-w-7xl mx-auto py-10 grid md:grid-cols-[1.6fr_1fr_1fr_1.2fr] gap-14 text-center md:text-left">
     
         {/* COMPANY */}
