@@ -132,7 +132,7 @@ Message: ${formData.message}`
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-[#064E3B]/95 backdrop-blur-md shadow-xl border-b border-[#d4af37]/30"
+            ? "bg-[#064E3B]/95 backdrop-blur-md shadow-xl border-b border-[#C0C0C0]/30"
             : "bg-transparent"
         }`}
       >
@@ -145,7 +145,7 @@ Message: ${formData.message}`
             />
 
             <div className="text-left">
-              <h1 className="text-[#f8e08b] text-sm sm:text-lg lg:text-xl font-black tracking-wide leading-tight">
+              <h1 className="text-[#C0C0C0] text-sm sm:text-lg lg:text-xl font-black tracking-wide leading-tight">
                 <span className="block whitespace-nowrap">
                   ROTHARY STEEL TECH
                 </span>
@@ -172,8 +172,8 @@ Message: ${formData.message}`
                 onClick={() => setActive(id)}
                 className={`px-2 lg:px-3 py-2 rounded-full text-xs lg:text-sm font-bold tracking-wide transition-all duration-300 ${
                   active === id
-                    ? "bg-[#d4af37] text-black"
-                    : "text-[#f5d76e] hover:bg-white/10 hover:text-white"
+                    ? "bg-[#C0C0C0] text-black"
+                    : "text-[#C0C0C0] hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {label}
@@ -184,7 +184,7 @@ Message: ${formData.message}`
           <a
             href="#contact"
             onClick={() => setActive("contact")}
-            className="hidden md:block text-center bg-[#d4af37] hover:bg-[#f3d36b] text-black px-5 py-3 text-sm font-black rounded-full transition shadow-lg"
+            className="hidden md:block text-center bg-[#C0C0C0] hover:bg-[#E8F0EC] text-black px-5 py-3 text-sm font-black rounded-full transition shadow-lg"
           >
             GET QUOTE
           </a>
@@ -206,8 +206,8 @@ Message: ${formData.message}`
                 onClick={() => setActive(id)}
                 className={`px-2 py-1.5 rounded-full text-[9px] font-bold tracking-wide transition-all duration-300 ${
                   active === id
-                    ? "bg-[#d4af37] text-black"
-                    : "text-[#f5d76e] hover:bg-white/10 hover:text-white"
+                    ? "bg-[#C0C0C0] text-black"
+                    : "text-[#C0C0C0] hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {label}
@@ -232,7 +232,7 @@ Message: ${formData.message}`
 
         <div className="relative max-w-7xl mx-auto px-5 md:px-6 py-16 w-full grid lg:grid-cols-2 gap-10 items-center">
           <div className="animate-fadeInUp">
-            <p className="text-[#d4af37] font-black tracking-[0.25em] mb-4 text-xs sm:text-sm">
+            <p className="text-[#C0C0C0] font-black tracking-[0.25em] mb-4 text-xs sm:text-sm">
               PREMIUM STEEL FABRICATION
             </p>
 
@@ -248,7 +248,7 @@ Message: ${formData.message}`
               engineering solutions with reliability and professionalism.
             </p>
 
-            <p className="mt-4 text-[#f5d76e] font-semibold text-sm sm:text-base leading-relaxed">
+            <p className="mt-4 text-[#C0C0C0] font-semibold text-sm sm:text-base leading-relaxed">
               ✓ Free Site Visit &nbsp;&nbsp;&nbsp;&nbsp;
               ✓ Free Quotation &nbsp;&nbsp;&nbsp;&nbsp;
               ✓ Custom Design Available
@@ -257,14 +257,14 @@ Message: ${formData.message}`
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <a
                 href="#services"
-                className="text-center px-8 py-4 border-2 border-[#d4af37] text-[#f5d76e] font-black rounded-full hover:bg-[#d4af37]/20 transition duration-300"
+                className="text-center px-8 py-4 border-2 border-[#C0C0C0] text-[#C0C0C0] font-black rounded-full hover:bg-[#C0C0C0]/20 transition duration-300"
               >
                 OUR SERVICES
               </a>
 
               <a
                 href="#contact"
-                className="text-center px-8 py-4 bg-[#d4af37] text-black font-black rounded-full hover:bg-[#f3d36b] transition duration-300 shadow-lg"
+                className="text-center px-8 py-4 bg-[#C0C0C0] text-black font-black rounded-full hover:bg-[#E8F0EC] transition duration-300 shadow-lg"
               >
                 FREE QUOTATION
               </a>
@@ -280,7 +280,7 @@ Message: ${formData.message}`
             <img
               src="/image3.jpg"
               alt="Steel welding work"
-              className="w-full h-[480px] object-cover object-center rounded-3xl border-4 border-[#d4af37]/40 shadow-2xl hover:scale-105 transition duration-700"
+              className="w-full h-[480px] object-cover object-center rounded-3xl border-4 border-[#C0C0C0]/40 shadow-2xl hover:scale-105 transition duration-700"
             />
           </div>
         </div>
@@ -299,7 +299,7 @@ Message: ${formData.message}`
             <h2 className="text-4xl md:text-5xl font-black text-[#087F5B]">
               ABOUT US
             </h2>
-            <div className="w-28 h-1 bg-[#d4af37] mt-4 mb-8"></div>
+            <div className="w-28 h-1 bg-[#C0C0C0] mt-4 mb-8"></div>
 
             <p className="text-xl md:text-2xl font-bold leading-snug text-[#087F5B]">
               Reliable steel, stainless steel, welding and metal work solutions
@@ -330,7 +330,7 @@ Message: ${formData.message}`
           </h2>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-3xl p-8 md:p-10 shadow-xl border-t-8 border-[#d4af37]">
+            <div className="bg-white rounded-3xl p-8 md:p-10 shadow-xl border-t-8 border-[#C0C0C0]">
               <h3 className="text-3xl font-black text-[#087F5B] mb-5">
                 OUR VISION
               </h3>
@@ -341,7 +341,7 @@ Message: ${formData.message}`
               </p>
             </div>
 
-            <div className="bg-white rounded-3xl p-8 md:p-10 shadow-xl border-t-8 border-[#d4af37]">
+            <div className="bg-white rounded-3xl p-8 md:p-10 shadow-xl border-t-8 border-[#C0C0C0]">
               <h3 className="text-3xl font-black text-[#087F5B] mb-5">
                 OUR MISSION
               </h3>
@@ -415,7 +415,7 @@ Message: ${formData.message}`
     <div className="grid md:grid-cols-3 gap-8">
 
       <div className="bg-gray-50 p-8 rounded-3xl shadow-lg">
-        <div className="text-[#d4af37] text-2xl mb-4">
+        <div className="text-[#C0C0C0] text-2xl mb-4">
           ★★★★★
         </div>
 
@@ -430,7 +430,7 @@ Message: ${formData.message}`
       </div>
 
       <div className="bg-gray-50 p-8 rounded-3xl shadow-lg">
-        <div className="text-[#d4af37] text-2xl mb-4">
+        <div className="text-[#C0C0C0] text-2xl mb-4">
           ★★★★★
         </div>
 
@@ -445,7 +445,7 @@ Message: ${formData.message}`
       </div>
 
       <div className="bg-gray-50 p-8 rounded-3xl shadow-lg">
-        <div className="text-[#d4af37] text-2xl mb-4">
+        <div className="text-[#C0C0C0] text-2xl mb-4">
           ★★★★★
         </div>
 
@@ -473,22 +473,22 @@ Message: ${formData.message}`
           <div className="grid md:grid-cols-4 gap-8">
             {[
               {
-                icon: <BadgeCheck size={48} className="text-[#d4af37]" />,
+                icon: <BadgeCheck size={48} className="text-[#C0C0C0]" />,
                 title: "Quality Workmanship",
                 desc: "We focus on neat, strong and long-lasting fabrication work.",
               },
               {
-                icon: <DraftingCompass size={48} className="text-[#d4af37]" />,
+                icon: <DraftingCompass size={48} className="text-[#C0C0C0]" />,
                 title: "Custom Design",
                 desc: "Customers can customize the design based on style, size, material and budget.",
               },
               {
-                icon: <Hammer size={48} className="text-[#d4af37]" />,
+                icon: <Hammer size={48} className="text-[#C0C0C0]" />,
                 title: "Free Site Visit & Quotation",
                 desc: "We provide free site visits, consultation and quotations before starting any project.",
               },
               {
-                icon: <ShieldCheck size={48} className="text-[#d4af37]" />,
+                icon: <ShieldCheck size={48} className="text-[#C0C0C0]" />,
                 title: "Strong & Safe",
                 desc: "We aim to deliver durable steel solutions with safety and professionalism.",
               },
@@ -499,7 +499,7 @@ Message: ${formData.message}`
               >
                 <div className="mb-5">{item.icon}</div>
 
-                <h3 className="text-2xl font-black text-[#f5d76e]">
+                <h3 className="text-2xl font-black text-[#C0C0C0]">
                   {item.title}
                 </h3>
 
@@ -518,7 +518,7 @@ Message: ${formData.message}`
               GET A FREE QUOTATION
             </h2>
 
-            <div className="w-28 h-1 bg-[#d4af37] mx-auto mt-5 mb-8"></div>
+            <div className="w-28 h-1 bg-[#C0C0C0] mx-auto mt-5 mb-8"></div>
 
             <p className="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
               Contact us for a free site visit and quotation. We provide custom
@@ -563,7 +563,7 @@ Message: ${formData.message}`
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                className="rounded-xl p-4 text-black bg-white border-2 border-gray-300 outline-none focus:border-[#d4af37] placeholder:text-gray-500"
+                className="rounded-xl p-4 text-black bg-white border-2 border-gray-300 outline-none focus:border-[#C0C0C0] placeholder:text-gray-500"
                 placeholder="Name"
               />
 
@@ -571,7 +571,7 @@ Message: ${formData.message}`
                 name="address"
                 value={formData.address}
                 onChange={handleChange}
-                className="rounded-xl p-4 text-black bg-white border-2 border-gray-300 outline-none focus:border-[#d4af37] placeholder:text-gray-500"
+                className="rounded-xl p-4 text-black bg-white border-2 border-gray-300 outline-none focus:border-[#C0C0C0] placeholder:text-gray-500"
                 placeholder="Address"
               />
 
@@ -579,7 +579,7 @@ Message: ${formData.message}`
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="rounded-xl p-4 text-black bg-white border-2 border-gray-300 outline-none focus:border-[#d4af37] placeholder:text-gray-500"
+                className="rounded-xl p-4 text-black bg-white border-2 border-gray-300 outline-none focus:border-[#C0C0C0] placeholder:text-gray-500"
                 placeholder="Email"
               />
 
@@ -587,7 +587,7 @@ Message: ${formData.message}`
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                className="rounded-xl p-4 text-black bg-white border-2 border-gray-300 outline-none focus:border-[#d4af37] placeholder:text-gray-500"
+                className="rounded-xl p-4 text-black bg-white border-2 border-gray-300 outline-none focus:border-[#C0C0C0] placeholder:text-gray-500"
                 placeholder="Phone"
               />
 
@@ -595,7 +595,7 @@ Message: ${formData.message}`
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                className="md:col-span-2 rounded-xl p-4 text-black bg-white border-2 border-gray-300 outline-none focus:border-[#d4af37] placeholder:text-gray-500"
+                className="md:col-span-2 rounded-xl p-4 text-black bg-white border-2 border-gray-300 outline-none focus:border-[#C0C0C0] placeholder:text-gray-500"
                 rows={5}
                 placeholder="Message / Type of work needed"
               ></textarea>
@@ -604,7 +604,7 @@ Message: ${formData.message}`
                 href={`https://wa.me/601136023592?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="md:col-span-2 bg-[#d4af37] hover:bg-[#f3d36b] text-black py-4 text-center font-black rounded-xl transition"
+                className="md:col-span-2 bg-[#C0C0C0] hover:bg-[#E8F0EC] text-black py-4 text-center font-black rounded-xl transition"
               >
                 SEND VIA WHATSAPP
               </a>
@@ -643,7 +643,7 @@ Message: ${formData.message}`
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#064E3B] text-white px-5 border-t-4 border-[#d4af37]">
+      <footer className="bg-[#064E3B] text-white px-5 border-t-4 border-[#C0C0C0]">
         <div className="max-w-7xl mx-auto py-10 grid md:grid-cols-[1.6fr_1fr_1fr_1.2fr] gap-14 text-center md:text-left">
           {/* COMPANY */}
           <div>
@@ -663,7 +663,7 @@ Message: ${formData.message}`
               </p>
             </div>
 
-            <p className="italic text-[#f5d76e] mt-1 md:-ml-4">
+            <p className="italic text-[#C0C0C0] mt-1 md:-ml-4">
               Precision in Every Structure
             </p>
 
@@ -679,38 +679,38 @@ Message: ${formData.message}`
 
           {/* QUICK LINKS */}
           <div className="md:ml-16">
-            <h4 className="text-[#f5d76e] font-black">QUICK LINKS</h4>
+            <h4 className="text-[#C0C0C0] font-black">QUICK LINKS</h4>
 
-            <div className="w-12 h-1 bg-[#d4af37] mb-4 mt-2 mx-auto md:mx-0"></div>
+            <div className="w-12 h-1 bg-[#C0C0C0] mb-4 mt-2 mx-auto md:mx-0"></div>
 
             <div className="space-y-2 text-sm">
-              <a href="#home" className="block hover:text-[#f5d76e] transition">
+              <a href="#home" className="block hover:text-[#C0C0C0] transition">
                 Home
               </a>
-              <a href="#about" className="block hover:text-[#f5d76e] transition">
+              <a href="#about" className="block hover:text-[#C0C0C0] transition">
                 About Us
               </a>
               <a
                 href="#services"
-                className="block hover:text-[#f5d76e] transition"
+                className="block hover:text-[#C0C0C0] transition"
               >
                 Services
               </a>
               <a
                 href="#testimonials"
-                className="block hover:text-[#f5d76e] transition"
+                className="block hover:text-[#C0C0C0] transition"
               >
                 Testimonials
               </a>
               <a
                 href="/gallery"
-                className="block hover:text-[#f5d76e] transition"
+                className="block hover:text-[#C0C0C0] transition"
               >
                 Gallery
               </a>
               <a
                 href="#contact"
-                className="block hover:text-[#f5d76e] transition"
+                className="block hover:text-[#C0C0C0] transition"
               >
                 Get Quote
               </a>
@@ -719,9 +719,9 @@ Message: ${formData.message}`
 
           {/* BUSINESS INFO */}
           <div>
-            <h4 className="text-[#f5d76e] font-black">BUSINESS INFO</h4>
+            <h4 className="text-[#C0C0C0] font-black">BUSINESS INFO</h4>
 
-            <div className="w-12 h-1 bg-[#d4af37] mb-4 mt-2 mx-auto md:mx-0"></div>
+            <div className="w-12 h-1 bg-[#C0C0C0] mb-4 mt-2 mx-auto md:mx-0"></div>
 
             <div className="space-y-3 text-sm text-gray-300">
               <p>
@@ -754,9 +754,9 @@ Message: ${formData.message}`
 
           {/* CONTACT SHORTCUTS */}
           <div>
-            <h4 className="text-[#f5d76e] font-black">CONTACT US</h4>
+            <h4 className="text-[#C0C0C0] font-black">CONTACT US</h4>
 
-            <div className="w-12 h-1 bg-[#d4af37] mb-4 mt-2 mx-auto md:mx-0"></div>
+            <div className="w-12 h-1 bg-[#C0C0C0] mb-4 mt-2 mx-auto md:mx-0"></div>
 
             <div className="space-y-3 text-sm text-gray-300">
               <p>
@@ -767,14 +767,14 @@ Message: ${formData.message}`
               <div className="block">
           📞 <a
             href="tel:+601136023592"
-            className="hover:text-[#f5d76e] transition"
+            className="hover:text-[#C0C0C0] transition"
           >
             +60 11 3602 3592
           </a>
           {" / "}
           <a
             href="tel:+601117792398"
-            className="hover:text-[#f5d76e] transition"
+            className="hover:text-[#C0C0C0] transition"
           >
             +60 11 1779 2398
           </a>
@@ -782,7 +782,7 @@ Message: ${formData.message}`
 
               <a
                 href="mailto:rotharysteeltechengineering@gmail.com"
-                className="block hover:text-[#f5d76e] transition break-words"
+                className="block hover:text-[#C0C0C0] transition break-words"
               >
                 ✉️ rotharysteeltechengineering@gmail.com
               </a>
@@ -793,7 +793,7 @@ Message: ${formData.message}`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block bg-[#d4af37] hover:bg-[#f3d36b] text-black font-black px-5 py-3 rounded-full transition mt-2"
+                className="inline-block bg-[#C0C0C0] hover:bg-[#E8F0EC] text-black font-black px-5 py-3 rounded-full transition mt-2"
               >
                 WhatsApp Now
               </a>

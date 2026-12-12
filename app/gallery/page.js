@@ -94,7 +94,7 @@ const filteredPhotos =
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-[#064E3B]/95 backdrop-blur-md shadow-xl border-b border-[#d4af37]/30"
+            ? "bg-[#064E3B]/95 backdrop-blur-md shadow-xl border-b border-[#C0C0C0]/30"
             : "bg-transparent"
         }`}
       >
@@ -108,7 +108,7 @@ const filteredPhotos =
             />
 
             <div className="text-left">
-              <h1 className="text-[#f8e08b] text-sm sm:text-lg lg:text-xl font-black tracking-wide leading-tight">
+              <h1 className="text-[#C0C0C0] text-sm sm:text-lg lg:text-xl font-black tracking-wide leading-tight">
                 <span className="block whitespace-nowrap">
                   ROTHARY STEEL TECH
                 </span>
@@ -141,8 +141,8 @@ const filteredPhotos =
                 }
                 className={`px-2 lg:px-3 py-2 rounded-full text-xs lg:text-sm font-bold tracking-wide transition-all duration-300 ${
                   id === "gallery"
-                    ? "bg-[#d4af37] text-black"
-                    : "text-[#f5d76e] hover:bg-white/10 hover:text-white"
+                    ? "bg-[#C0C0C0] text-black"
+                    : "text-[#C0C0C0] hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {label}
@@ -153,7 +153,7 @@ const filteredPhotos =
           {/* GET QUOTE */}
           <a
             href="/#contact"
-            className="hidden md:block text-center bg-[#d4af37] hover:bg-[#f3d36b] text-black px-5 py-3 text-sm font-black rounded-full transition shadow-lg"
+            className="hidden md:block text-center bg-[#C0C0C0] hover:bg-[#E8F0EC] text-black px-5 py-3 text-sm font-black rounded-full transition shadow-lg"
           >
             GET QUOTE
           </a>
@@ -180,8 +180,8 @@ const filteredPhotos =
                 }
                 className={`px-2 py-1.5 rounded-full text-[9px] font-bold tracking-wide transition-all duration-300 ${
                   id === "gallery"
-                    ? "bg-[#d4af37] text-black"
-                    : "text-[#f5d76e] hover:bg-white/10 hover:text-white"
+                    ? "bg-[#C0C0C0] text-black"
+                    : "text-[#C0C0C0] hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {label}
@@ -199,7 +199,7 @@ const filteredPhotos =
         <div className="absolute inset-0 bg-black/70"></div>
 
         <div className="relative z-10 pt-32 max-w-4xl mx-auto">
-          <p className="text-[#d4af37] font-black tracking-[0.3em] mb-4 text-sm">
+          <p className="text-[#C0C0C0] font-black tracking-[0.3em] mb-4 text-sm">
             OUR PROJECT SHOWCASE
           </p>
 
@@ -211,7 +211,7 @@ const filteredPhotos =
             Explore our completed projects, fabrication process, workshop activities and site installations.
           </p>
 
-          <p className="mt-4 text-[#f5d76e] font-semibold">
+          <p className="mt-4 text-[#C0C0C0] font-semibold">
             Free Site Visit • Free Quotation • Custom Design Available
           </p>
         </div>
@@ -229,8 +229,8 @@ const filteredPhotos =
         onClick={() => setActiveCategory(category)}
         className={`px-5 py-2 rounded-full font-bold text-sm transition ${
           activeCategory === category
-            ? "bg-[#d4af37] text-black"
-            : "bg-[#064E3B] text-[#f5d76e] hover:bg-[#d4af37] hover:text-black"
+            ? "bg-[#C0C0C0] text-black"
+            : "bg-[#064E3B] text-[#C0C0C0] hover:bg-[#C0C0C0] hover:text-black"
         }`}
       >
         {category}
@@ -264,7 +264,7 @@ const filteredPhotos =
 </section>
 
       {/* FOOTER */}
-    <footer className="bg-[#064E3B] text-white px-5 border-t-4 border-[#d4af37]">
+    <footer className="bg-[#064E3B] text-white px-5 border-t-4 border-[#C0C0C0]">
     <div className="max-w-7xl mx-auto py-10 grid md:grid-cols-[1.6fr_1fr_1fr_1.2fr] gap-14 text-center md:text-left">
     
         {/* COMPANY */}
@@ -285,7 +285,7 @@ const filteredPhotos =
   </p>
   </div>
 
-      <p className="italic text-[#f5d76e] mt-1 md:-ml-4">
+      <p className="italic text-[#C0C0C0] mt-1 md:-ml-4">
         Precision in Every Structure
       </p>
 
@@ -300,29 +300,29 @@ const filteredPhotos =
 
     {/* QUICK LINKS */}
     <div className="md:ml-16">
-      <h4 className="text-[#f5d76e] font-black">
+      <h4 className="text-[#C0C0C0] font-black">
   QUICK LINKS
 </h4>
 
-<div className="w-12 h-1 bg-[#d4af37] mb-4 mt-2 mx-auto md:mx-0"></div>
+<div className="w-12 h-1 bg-[#C0C0C0] mb-4 mt-2 mx-auto md:mx-0"></div>
 
       <div className="space-y-2 text-sm">
-        <a href="/#home" className="block hover:text-[#f5d76e] transition">
+        <a href="/#home" className="block hover:text-[#C0C0C0] transition">
           Home
         </a>
-        <a href="/#about" className="block hover:text-[#f5d76e] transition">
+        <a href="/#about" className="block hover:text-[#C0C0C0] transition">
           About Us
         </a>
-        <a href="/#services" className="block hover:text-[#f5d76e] transition">
+        <a href="/#services" className="block hover:text-[#C0C0C0] transition">
           Services
         </a>
-        <a href="/#testimonials" className="block hover:text-[#f5d76e] transition">
+        <a href="/#testimonials" className="block hover:text-[#C0C0C0] transition">
           Testimonials
         </a>
-        <a href="/gallery" className="block hover:text-[#f5d76e] transition">
+        <a href="/gallery" className="block hover:text-[#C0C0C0] transition">
           Gallery
         </a>
-        <a href="/#contact" className="block hover:text-[#f5d76e] transition">
+        <a href="/#contact" className="block hover:text-[#C0C0C0] transition">
           Get Quote
         </a>
       </div>
@@ -330,11 +330,11 @@ const filteredPhotos =
 
     {/* BUSINESS INFO */}
     <div>
-      <h4 className="text-[#f5d76e] font-black">
+      <h4 className="text-[#C0C0C0] font-black">
   BUSINESS INFO
 </h4>
 
-<div className="w-12 h-1 bg-[#d4af37] mb-4 mt-2 mx-auto md:mx-0"></div>
+<div className="w-12 h-1 bg-[#C0C0C0] mb-4 mt-2 mx-auto md:mx-0"></div>
 
       <div className="space-y-3 text-sm text-gray-300">
         <p>
@@ -367,11 +367,11 @@ const filteredPhotos =
 
     {/* CONTACT SHORTCUTS */}
     <div>
-      <h4 className="text-[#f5d76e] font-black">
+      <h4 className="text-[#C0C0C0] font-black">
   CONTACT US
 </h4>
 
-<div className="w-12 h-1 bg-[#d4af37] mb-4 mt-2 mx-auto md:mx-0"></div>
+<div className="w-12 h-1 bg-[#C0C0C0] mb-4 mt-2 mx-auto md:mx-0"></div>
 
       <div className="space-y-3 text-sm text-gray-300">
         <p>
@@ -382,14 +382,14 @@ const filteredPhotos =
         <div className="block">
           📞 <a
             href="tel:+601136023592"
-            className="hover:text-[#f5d76e] transition"
+            className="hover:text-[#C0C0C0] transition"
           >
             +60 11 3602 3592
           </a>
           {" / "}
           <a
             href="tel:+601117792398"
-            className="hover:text-[#f5d76e] transition"
+            className="hover:text-[#C0C0C0] transition"
           >
             +60 11 1779 2398
           </a>
@@ -397,7 +397,7 @@ const filteredPhotos =
 
         <a
           href="mailto:rotharysteeltechengineering@gmail.com"
-          className="block hover:text-[#f5d76e] transition break-words"
+          className="block hover:text-[#C0C0C0] transition break-words"
         >
           ✉️ rotharysteeltechengineering@gmail.com
         </a>
@@ -408,7 +408,7 @@ const filteredPhotos =
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block bg-[#d4af37] hover:bg-[#f3d36b] text-black font-black px-5 py-3 rounded-full transition mt-2"
+          className="inline-block bg-[#C0C0C0] hover:bg-[#E8F0EC] text-black font-black px-5 py-3 rounded-full transition mt-2"
         >
           WhatsApp Now
         </a>
@@ -467,7 +467,7 @@ const filteredPhotos =
     <button
       type="button"
       onClick={() => setSelectedPhoto(null)}
-      className="absolute top-5 right-5 text-white text-4xl font-bold hover:text-[#d4af37] transition"
+      className="absolute top-5 right-5 text-white text-4xl font-bold hover:text-[#C0C0C0] transition"
     >
       ×
     </button>
